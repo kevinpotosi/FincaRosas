@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FincaRosas.Views.BoncheFormPage"
+             Title="Bonche">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="8">
+
+            <Label Text="Variedad" FontAttributes="Bold" />
+            <Picker x:Name="PkVariedad"
+                    Title="Seleccione la variedad"
+                    ItemDisplayBinding="{Binding Descripcion}"
+                    SelectedIndexChanged="OnVariedadCambiada" />
+            <Label x:Name="LblRango" FontSize="12" TextColor="Gray" />
+
+            <Label Text="Bloque" FontAttributes="Bold" />
+            <Entry x:Name="TxtBloque" Placeholder="Ej: B-12" />
+
+            <Label Text="Cosechador" FontAttributes="Bold" />
+            <Entry x:Name="TxtCosechador" Placeholder="Nombre del cosechador" />
+
+            <Label Text="Longitud (cm)" FontAttributes="Bold" />
+            <Entry x:Name="TxtLongitud" Keyboard="Numeric" Placeholder="Ej: 60"
+                   TextChanged="OnLongitudCambiada" />
+            <Label x:Name="LblValidacion" TextColor="Red" IsVisible="False" />
+
+            <Label x:Name="LblTallos" FontSize="16" FontAttributes="Bold" />
+
+            <HorizontalStackLayout Spacing="5">
+                <CheckBox x:Name="ChkRechazado" CheckedChanged="OnRechazadoCambiado" />
+                <Label Text="Bonche rechazado" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout x:Name="PanelCausa" IsVisible="False" Spacing="5">
+                <Label Text="Causa del rechazo" FontAttributes="Bold" />
+                <Picker x:Name="PkCausa" Title="Seleccione la causa" />
+            </VerticalStackLayout>
+
+            <Button Text="Guardar" Clicked="OnGuardarClicked" Margin="0,10,0,0" />
+            <Button x:Name="BtnEliminar" Text="Eliminar bonche"
+                    BackgroundColor="DarkRed" TextColor="White"
+                    Clicked="OnEliminarClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

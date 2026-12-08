@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FincaRosas.Models"
+             x:Class="FincaRosas.Views.CajaDetallePage"
+             Title="Detalle de caja">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="10" RowSpacing="10">
+
+        <!-- Cabecera (maestro) -->
+        <VerticalStackLayout Grid.Row="0" Spacing="2">
+            <Label x:Name="LblCodigo" FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="LblCliente" />
+            <Label x:Name="LblEstado" FontAttributes="Bold" />
+            <Label x:Name="LblReapertura" FontSize="12" IsVisible="False" />
+        </VerticalStackLayout>
+
+        <!-- Totales en tiempo real -->
+        <Border Grid.Row="1" Padding="10" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="6">
+                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
+                    <Label Text="Bonches" FontSize="12" HorizontalOptions="Center" />
+                    <Label Grid.Column="1" Text="Total tallos" FontSize="12" HorizontalOptions="Center" />
+                    <Label Grid.Column="2" Text="Variedades" FontSize="12" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" x:Name="LblBonches" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" Grid.Column="1" x:Name="LblTallos" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" Grid.Column="2" x:Name="LblVariedades" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                </Grid>
+                <Label x:Name="LblVariedadesNombres" FontSize="12" HorizontalTextAlignment="Center" />
+                <Label x:Name="LblRechazados" FontSize="12" TextColor="Red" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Bonches (detalle) -->
+        <CollectionView Grid.Row="2" x:Name="ListaBonches"
+                        SelectionMode="Single"
+                        SelectionChanged="OnBoncheSeleccionado">
+            <CollectionView.EmptyView>
+                <Label Text="La caja no tiene bonches." HorizontalOptions="Center" Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Bonche">
+                    <Border Margin="0,4" Padding="10" StrokeShape="RoundRectangle 6">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding VariedadNombre}" FontAttributes="Bold" />
+                            <Label Text="{Binding Detalle}" FontSize="13" />
+                            <Label Text="{Binding Medidas}" FontSize="13" />
+                            <Label Text="{Binding EstadoTexto}" FontSize="13" TextColor="Green">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Rechazado}" Value="True">
+                                        <Setter Property="TextColor" Value="Red" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button x:Name="BtnAgregar" Text="+ Agregar bonche" Clicked="OnAgregarClicked" />
+            <Button Grid.Column="1" x:Name="BtnCerrar" Text="Cerrar caja" Clicked="OnCerrarReabrirClicked" />
+        </Grid>
+    </Grid>
+</ContentPage>
